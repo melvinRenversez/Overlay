@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial;
+    }
+
+    body {
+      background: transparent;
+      overflow: hidden;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    /* HUD container */
+    .hud {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* widget box */
+    .box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 10px 14px;
+      border-radius: 10px;
+
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      color: white;
+      font-size: 14px;
+
+      backdrop-filter: blur(6px);
+    }
+
+    /* LED animée */
+    .led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: red;
+      box-shadow: 0 0 10px red;
+      transition: 0.2s;
+    }
+
+    /* animation ON */
+    .on {
+      background: lime;
+      box-shadow: 0 0 12px lime;
+    }
+
+    /* petite pulse animation */
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .active {
+      animation: pulse 1.2s infinite;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="hud">
+    <div class="box">
+      <div class="led" id="autoJoinLed"></div>
+      Auto Join
+    </div>
+
+  </div>
+
+</body>
+
+<script>
+  const { ipcRenderer } = require('electron');
+
+  const autoJoinLed = document.getElementById("autoJoinLed");
+
+  ipcRenderer.on('autoJoin', (event, state) => {
+    if (state) {
+      autoJoinLed.classList.add("on", "active");
+    } else {
+      autoJoinLed.classList.remove("on", "active");
+    }
+  });
+</script>
+
+</html>
