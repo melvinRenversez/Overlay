@@ -9,10 +9,11 @@
       font-family: Arial;
     }
 
+
     body {
       background: transparent;
       overflow: hidden;
-      height: 100vh;
+      height: 100dvh;
       pointer-events: none;
     }
 
@@ -72,6 +73,28 @@
       animation: pulse 1.2s infinite;
     }
 
+    .found {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+
+      border: 1px solid red;
+      background: rgba(255, 0, 0, 0.712);
+    }
+
+    .log {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      color: white;
+      font-size: 12px;
+      pointer-events: none;
+      background: black;
+    }
+
   </style>
 </head>
 
@@ -85,20 +108,56 @@
 
   </div>
 
+  <div class="found" id="found"></div>
+
+  <div class="log" id="log"></div>
+
 </body>
 
 <script>
-  const { ipcRenderer } = require('electron');
+const { ipcRenderer } = require('electron');
+const found = document.getElementById("found");
+const log = document.getElementById("log");
+const autoJoinLed = document.getElementById("autoJoinLed");
 
-  const autoJoinLed = document.getElementById("autoJoinLed");
+ipcRenderer.on('GameButtonFound', (event, data) => {
 
-  ipcRenderer.on('autoJoin', (event, state) => {
-    if (state) {
-      autoJoinLed.classList.add("on", "active");
-    } else {
-      autoJoinLed.classList.remove("on", "active");
+    console.log("📦 reçu :", data);
+
+    if (data === undefined) {
+        // log.innerText = "Not Found";
+        found.style.left = "0px";
+        found.style.top = "0px";
+        found.style.width = "0px";
+        found.style.height = "0px";
+        return;
     }
-  });
+
+    const { x, y, width, height } = data;
+
+    console.log(`Position du bouton "Join Game" : (${x}, ${y}), taille : ${width}x${height}`);
+    log.innerText = `x : ${x}, y : ${y}, width : ${width}, height : ${height}`;
+
+    found.style.left = `${x}px`;
+    found.style.top = `${y}px`;
+    found.style.width = `${width}px`;
+    found.style.height = `${height}px`;
+
+
+
+});
+
+ipcRenderer.on("AutoJoinChanged", (event, data) => {
+  log.innerText = `AutoJoin : ${data}`;
+    const led = document.getElementById("autoJoinLed");
+    autoJoinLed.style.background = data ? "lime" : "red";
+
+    found.style.left = "0px";
+    found.style.top = "0px";
+    found.style.width = "0px";
+    found.style.height = "0px";
+});
+
 </script>
 
 </html>

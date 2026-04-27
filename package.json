@@ -1,18 +1,19 @@
 {
-  "name": "autoaceptelol",
+  "name": "overlay",
   "version": "1.0.0",
   "description": "",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "nodemon --watch main.js --watch index.html --exec electron ."
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "electron": "^41.3.0",
-    "robotjs": "^0.7.0"
+    "jimp": "^0.16.13",
+    "robotjs": "^0.7.0",
+    "screenshot-desktop": "^1.15.4",
+    "uiohook-napi": "^1.5.5"
   }
 }
